@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087e83">
+  <meta name="description" content="SafeBreath | نَفَس آمن — دليل تثقيفي تفاعلي لأهالي الأطفال المصابين بالربو">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>SafeBreath | نَفَس آمن</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="SafeBreath home"><span class="brand-mark">✚</span><span><b>SafeBreath</b><small data-i18n="tagline">نَفَس آمن</small></span></a>
+  <div class="top-actions"><button id="langBtn" class="ghost" type="button">English</button><button id="installBtn" class="ghost hidden" type="button" data-i18n="install">تثبيت</button></div>
+</header>
+<main id="app">
+<section id="home" class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow" data-i18n="eyebrow">دليل الأسرة ومقدم الرعاية</span>
+    <h1 data-i18n="heroTitle">تصرف بثقة عند نوبة الربو، واتبع خطة طفلك الطبية.</h1>
+    <p data-i18n="heroText">إرشادات واضحة تساعدك على التعرف إلى علامات الخطر، واستخدام البخاخ والمباعد، ومتابعة خطة العمل المكتوبة.</p>
+    <div class="hero-actions"><a class="btn danger" href="#emergency" data-i18n="emergencyNow">نوبة ربو الآن</a><a class="btn light" href="#action-plan" data-i18n="childPlan">خطة عمل الطفل</a></div>
+    <p class="micro" data-i18n="heroNote">إذا كان الطفل في خطر، لا تنتظر استخدام التطبيق — اطلب الإسعاف فوراً.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="lungs">♡</div><span class="bubble b1">Breathe</span><span class="bubble b2">Safe</span></div>
+</section>
+
+<section class="urgent-strip"><span class="urgent-icon">!</span><div><b data-i18n="urgentTitle">علامات الخطر؟ اتصل بالطوارئ فوراً</b><p data-i18n="urgentText">زرقة الشفتين أو الوجه، صعوبة شديدة في التنفس، نعاس أو ارتباك، أو عدم القدرة على الكلام أو الشرب.</p></div><a class="call-link" href="tel:911" data-i18n="call911">اتصل 911</a></section>
+
+<nav class="quick-nav" aria-label="Main navigation">
+  <a href="#emergency"><span>🚨</span><b data-i18n="navEmergency">الطوارئ</b></a>
+  <a href="#inhaler"><span>💨</span><b data-i18n="navInhaler">البخاخ والمباعد</b></a>
+  <a href="#action-plan"><span>🚦</span><b data-i18n="navPlan">خطة العمل</b></a>
+  <a href="#daily"><span>📋</span><b data-i18n="navDaily">المتابعة</b></a>
+  <a href="#school"><span>🏫</span><b data-i18n="navSchool">المدرسة</b></a>
+  <a href="#sources"><span>📚</span><b data-i18n="navSources">المراجع</b></a>
+</nav>
+
+<section id="emergency" class="section">
+  <div class="section-head"><div><span class="eyebrow" data-i18n="stepGuide">دليل سريع</span><h2 data-i18n="emTitle">ماذا أفعل أثناء النوبة؟</h2></div><span class="pill red" data-i18n="safetyFirst">السلامة أولاً</span></div>
+  <div class="alert-box"><b data-i18n="redFlagHeading">🚩 اطلب الإسعاف فوراً إذا ظهر أي مما يلي:</b><ul id="redFlags"></ul><p data-i18n="redFlagFoot">لا تترك الطفل وحده، ولا تؤخر طلب المساعدة لإكمال الخطوات أو تسجيل البيانات.</p><a class="btn danger full" href="tel:911" data-i18n="callEmergency">اتصل بالطوارئ 911</a></div>
+  <div class="steps" id="emergencySteps"></div>
+  <div class="timer-card"><div><b data-i18n="timerTitle">مؤقت متابعة الاستجابة</b><p data-i18n="timerText">للتذكير بتسجيل وقت بدء الأعراض أو الجرعة وفق خطة الطفل. لا يحدد المؤقت موعد الجرعة التالية.</p></div><div class="timer-display" id="timer">00:00</div><div class="timer-controls"><button class="btn primary" id="startTimer" data-i18n="start">ابدأ</button><button class="btn light" id="pauseTimer" data-i18n="pause">إيقاف مؤقت</button><button class="btn outline" id="resetTimer" data-i18n="reset">إعادة</button></div></div>
+  <p class="note" data-i18n="doseNote">استخدم دواء الإسعاف والجرعة والتكرار المكتوبة في خطة الربو الفردية التي وضعها الطبيب. لا تستخدم جرعات عامة من هذا التطبيق.</p>
+</section>
+
+<section id="inhaler" class="section tinted">
+  <div class="section-head"><div><span class="eyebrow" data-i18n="learn">تعلّم</span><h2 data-i18n="inhTitle">استخدام البخاخ مع المباعد</h2></div><span class="pill teal">Spacer</span></div>
+  <p class="lead" data-i18n="inhIntro">المباعد حجرة توصل الدواء من البخاخ إلى الرئتين، وقد يستخدم معها قناع للطفل الذي لا يستطيع إحكام إغلاق شفتيه حول القطعة الفموية.</p>
+  <div class="inh-grid">
+    <div class="illustration"><div class="spacer-visual"><span class="mask">◡</span><span class="tube"></span><span class="inhaler">▥</span></div><small data-i18n="illustration">رسم توضيحي مبسط — ليس صورة لمريض</small></div>
+    <ol class="number-steps" id="inhSteps"></ol>
+  </div>
+  <div class="two-cols"><div class="mini-card"><h3 data-i18n="avoidTitle">تجنب هذه الأخطاء</h3><ul id="mistakes"></ul></div><div class="mini-card"><h3 data-i18n="termsTitle">مصطلحات ببساطة</h3><p><b>Spacer:</b> <span data-i18n="spacerDef">المباعد: حجرة تساعد الطفل على استنشاق الدواء بسهولة.</span></p><p><b>Bronchodilator:</b> <span data-i18n="bronchoDef">موسع الشعب: دواء يرخي العضلات حول مجاري التنفس لتسهيل مرور الهواء.</span></p></div></div>
+  <p class="note" data-i18n="deviceNote">اتبع تعليمات الشركة المصنّعة وخطة الفريق الصحي؛ تختلف الأجهزة، ويجب أن يراجع مختص تقنية الطفل عملياً.</p>
+</section>
+
+<section id="action-plan" class="section">
+  <div class="section-head"><div><span class="eyebrow" data-i18n="personalPlan">الخطة الشخصية</span><h2 data-i18n="planTitle">مناطق خطة عمل الربو</h2></div><span class="pill teal" data-i18n="sample">مثال افتراضي</span></div>
+  <p class="lead" data-i18n="planIntro">هذه المناطق للتثقيف فقط. يجب أن يملأ الطبيب أسماء الأدوية والجرعات وحدود التصرف لكل طفل في خطة مكتوبة خاصة به.</p>
+  <div class="zones">
+    <article class="zone green"><div class="zone-icon">✓</div><h3 data-i18n="greenZone">الأخضر — مستقر</h3><p data-i18n="greenText">الأعراض تحت السيطرة، والطفل يلعب وينام ويتنفس كالمعتاد.</p><b data-i18n="greenAction">اتبع العلاج الوقائي الموصوف وراقب الأعراض.</b></article>
+    <article class="zone yellow"><div class="zone-icon">!</div><h3 data-i18n="yellowZone">الأصفر — انتبه</h3><p data-i18n="yellowText">سعال أو صفير أو ضيق نفس أكثر من المعتاد، أو نشاط أقل.</p><b data-i18n="yellowAction">اتبع تعليمات المنطقة الصفراء في خطة الطبيب واطلب المشورة الطبية حسب الخطة.</b></article>
+    <article class="zone red"><div class="zone-icon">×</div><h3 data-i18n="redZone">الأحمر — طوارئ</h3><p data-i18n="redText">ضيق شديد، زرقة، إنهاك أو نعاس، أو تدهور سريع.</p><b data-i18n="redAction">اتصل بالطوارئ فوراً واتبع تعليمات الخطة أثناء انتظار المساعدة.</b></article>
+  </div>
+  <div class="profile-card"><div><span class="eyebrow" data-i18n="demoProfile">ملف تجريبي</span><h3 data-i18n="salem">سالم، 7 سنوات</h3><p data-i18n="fictional">شخصية افتراضية — ليست بيانات طفل حقيقي.</p></div><span class="avatar">👦</span></div>
+  <form id="profileForm" class="form-card"><h3 data-i18n="editProfile">بيانات الطفل (اختياري ومحلي)</h3><label><span data-i18n="childName">اسم الطفل</span><input id="childName" maxlength="40" placeholder="سالم / Salem"></label><label><span data-i18n="childAge">العمر</span><input id="childAge" type="number" min="1" max="18" value="7"></label><label><span data-i18n="doctorPlan">ملاحظات من خطة الطبيب (لا تكتب بيانات حساسة)</span><textarea id="planNotes" rows="3" maxlength="500" placeholder="مثال: مكان حفظ خطة الربو الورقية..."></textarea></label><button class="btn primary" type="submit" data-i18n="saveProfile">حفظ على هذا الجهاز</button><span id="profileStatus" class="status" role="status"></span></form>
+</section>
+
+<section id="daily" class="section tinted">
+  <div class="section-head"><div><span class="eyebrow" data-i18n="dailyCare">الرعاية اليومية</span><h2 data-i18n="dailyTitle">سجل المتابعة</h2></div><span class="pill teal" data-i18n="localOnly">محلي فقط</span></div>
+  <p class="lead" data-i18n="dailyIntro">سجّل ملاحظة يومية مختصرة لمناقشتها مع الفريق الصحي. لا تستخدم السجل لتشخيص النوبة أو تعديل العلاج بنفسك.</p>
+  <form id="logForm" class="form-card">
+    <label><span data-i18n="date">التاريخ</span><input id="logDate" type="date" required></label>
+    <label><span data-i18n="symptoms">الأعراض اليوم</span><select id="symptoms"><option value="none" data-i18n="noSymptoms">لا توجد أعراض ملحوظة</option><option value="cough" data-i18n="cough">سعال</option><option value="wheeze" data-i18n="wheeze">صفير</option><option value="breath" data-i18n="breath">ضيق تنفس</option><option value="night" data-i18n="night">أعراض ليلية</option></select></label>
+    <label><span data-i18n="trigger">محفز محتمل</span><select id="trigger"><option value="unknown" data-i18n="unknown">غير معروف</option><option value="dust" data-i18n="dust">غبار</option><option value="smoke" data-i18n="smoke">دخان</option><option value="exercise" data-i18n="exercise">مجهود</option><option value="infection" data-i18n="infection">زكام/عدوى</option><option value="other" data-i18n="other">آخر</option></select></label>
+    <label><span data-i18n="notes">ملاحظات</span><textarea id="logNotes" rows="2" maxlength="300"></textarea></label>
+    <button class="btn primary" type="submit" data-i18n="saveLog">حفظ الملاحظة</button>
+  </form>
+  <div class="logs-head"><h3 data-i18n="recentLogs">السجل المحفوظ</h3><button id="exportBtn" class="btn outline small" data-i18n="export">تصدير نسخة</button></div><div id="logsList" class="logs-list"></div>
+  <button id="clearBtn" class="text-danger" type="button" data-i18n="clearData">حذف جميع البيانات المحلية</button>
+</section>
+
+<section id="school" class="section">
+  <div class="section-head"><div><span class="eyebrow" data-i18n="schoolCare">الرعاية في المدرسة</span><h2 data-i18n="schoolTitle">دليل المشرف الصحي والمعلم</h2></div><span class="pill teal">School</span></div>
+  <div class="school-grid"><article class="mini-card"><h3 data-i18n="schoolBefore">قبل حدوث النوبة</h3><ul id="schoolBefore"></ul></article><article class="mini-card"><h3 data-i18n="schoolDuring">أثناء الأعراض</h3><ul id="schoolDuring"></ul></article><article class="mini-card"><h3 data-i18n="schoolNever">تجنّب</h3><ul id="schoolNever"></ul></article></div>
+</section>
+
+<section id="sources" class="section tinted">
+  <div class="section-head"><div><span class="eyebrow" data-i18n="evidence">محتوى مبني على الأدلة</span><h2 data-i18n="sourcesTitle">المصادر والمراجع</h2></div><span class="pill teal">APA 7</span></div>
+  <ol class="references">
+    <li>Global Initiative for Asthma. (2026). <i>Global strategy for asthma management and prevention</i>. <a href="https://ginasthma.org/2026-gina-strategy-report/" target="_blank" rel="noopener">GINA 2026 Strategy Report</a>.</li>
+    <li>National Health Service. (n.d.). <i>Asthma</i>. <a href="https://www.nhs.uk/conditions/asthma/" target="_blank" rel="noopener">NHS</a>.</li>
+    <li>Centers for Disease Control and Prevention. (n.d.). <i>Asthma action plan</i>. <a href="https://www.cdc.gov/asthma/action-plan/" target="_blank" rel="noopener">CDC</a>.</li>
+    <li>American Lung Association. (n.d.). <i>How to use a metered-dose inhaler with a valved holding chamber and mask</i>. <a href="https://www.lung.org/lung-health-diseases/lung-disease-lookup/asthma/treatment/devices/metered-dose-inhaler" target="_blank" rel="noopener">American Lung Association</a>.</li>
+  </ol>
+  <div class="disclaimer"><b data-i18n="disclaimerTitle">إخلاء مسؤولية وسلامة</b><p data-i18n="disclaimer">هذه المادة التوعوية لا تُغني عن الاستشارة الطبية المتخصصة. اطلب الرعاية الإسعافية الطارئة فوراً في حالات الخطر.</p></div>
+  <p class="micro" data-i18n="imageNote">جميع الرسوم داخل النموذج توضيحية. لا تُستخدم صور أو بيانات حقيقية للأطفال.</p>
+</section>
+</main>
+<footer><b>SafeBreath | نَفَس آمن</b><span data-i18n="footer">نموذج تعليمي تجريبي — ليس جهازاً طبياً أو خدمة طوارئ.</span></footer>
+<script src="./app.js"></script>
+</body></html>
